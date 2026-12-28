@@ -1,0 +1,30 @@
+{
+  "name": "jpcl-language-server",
+  "version": "0.1.0",
+  "description": "Language server for JPCL 3 configuration files",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "jpcl-lsp": "dist/server.js"
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "bun run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "jpcl-lang": "^3",
+    "vscode-languageserver": "9",
+    "vscode-languageserver-textdocument": "^1.0.16"
+  },
+  "devDependencies": {
+    "@types/node": "22",
+    "typescript": "^7.1.2",
+    "vscode-jsonrpc": "8.2.0"
+  }
+}

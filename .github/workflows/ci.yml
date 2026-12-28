@@ -1,0 +1,31 @@
+# .github/workflows/ci.yml
+name: JPCL language server
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
+      - run: npm pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: jpcl-lsp-node-${{ matrix.node }}
+          path: "*.tgz"
+          if-no-files-found: error
